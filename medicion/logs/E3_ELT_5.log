@@ -1,0 +1,28 @@
+01:56:17  Running with dbt=1.12.6
+01:56:17  Registered adapter: postgres=1.11.0
+01:56:18  Found 8 models, 14 data tests, 4 sources, 477 macros
+01:56:18  
+01:56:18  Concurrency: 1 threads (target='dev')
+01:56:18  
+01:56:19  1 of 8 START sql table model elt.stg_clientes .................................. [RUN]
+01:56:20  1 of 8 OK created sql table model elt.stg_clientes ............................. [SELECT 99441 in 0.87s]
+01:56:20  2 of 8 START sql table model elt.stg_items_pedido .............................. [RUN]
+01:56:20  2 of 8 OK created sql table model elt.stg_items_pedido ......................... [SELECT 112650 in 0.92s]
+01:56:20  3 of 8 START sql table model elt.stg_pagos_pedido .............................. [RUN]
+01:56:21  3 of 8 OK created sql table model elt.stg_pagos_pedido ......................... [SELECT 103886 in 0.75s]
+01:56:21  4 of 8 START sql table model elt.stg_pedidos ................................... [RUN]
+01:56:22  4 of 8 OK created sql table model elt.stg_pedidos .............................. [SELECT 99441 in 1.21s]
+01:56:22  5 of 8 START sql table model elt.agg_items_pedido .............................. [RUN]
+01:56:23  5 of 8 OK created sql table model elt.agg_items_pedido ......................... [SELECT 98666 in 0.90s]
+01:56:23  6 of 8 START sql table model elt.agg_pagos_pedido .............................. [RUN]
+01:56:25  6 of 8 OK created sql table model elt.agg_pagos_pedido ......................... [SELECT 99440 in 1.98s]
+01:56:25  7 of 8 START sql table model elt.dim_clientes .................................. [RUN]
+01:56:31  7 of 8 OK created sql table model elt.dim_clientes ............................. [SELECT 96096 in 5.40s]
+01:56:31  8 of 8 START sql table model elt.fct_pedidos ................................... [RUN]
+01:56:37  8 of 8 OK created sql table model elt.fct_pedidos .............................. [SELECT 99441 in 6.35s]
+01:56:37  
+01:56:37  Finished running 8 table models in 0 hours 0 minutes and 19.08 seconds (19.08s).
+01:56:37  
+01:56:37  Completed successfully
+01:56:37  
+01:56:37  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8

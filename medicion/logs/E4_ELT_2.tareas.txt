@@ -1,0 +1,10 @@
+﻿02:01:19  1 of 8 OK created sql table model elt.stg_clientes ............................. [SELECT 198882 in 1.33s]
+02:01:20  2 of 8 OK created sql table model elt.stg_items_pedido ......................... [SELECT 225300 in 1.26s]
+02:01:21  3 of 8 OK created sql table model elt.stg_pagos_pedido ......................... [SELECT 207772 in 1.10s]
+02:01:23  4 of 8 OK created sql table model elt.stg_pedidos .............................. [SELECT 198882 in 1.84s]
+02:01:26  5 of 8 OK created sql table model elt.agg_items_pedido ......................... [SELECT 197332 in 3.49s]
+02:01:30  6 of 8 OK created sql table model elt.agg_pagos_pedido ......................... [SELECT 198880 in 4.03s]
+02:01:36  7 of 8 OK created sql table model elt.dim_clientes ............................. [SELECT 96096 in 5.17s]
+02:01:47  8 of 8 OK created sql table model elt.fct_pedidos .............................. [SELECT 198882 in 11.49s]
+02:01:47  Finished running 8 table models in 0 hours 0 minutes and 30.57 seconds (30.57s).
+02:01:47  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8

@@ -1,0 +1,117 @@
+===[Environment Settings - hop-run.bat]===================================
+
+Java identified as "C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot\\bin\java"
+
+HOP_OPTIONS="-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED
+
+
+Consolidated parameters to pass to HopRun are
+-j tfm_etl_elt -r local -f "C:\Users\ASUS\Downloads\tfm_codigo\hop_tfm\workflows\workflowscompleto.hwf" -p "ESQUEMA_ORIGEN=crudo_e4,ESQUEMA_DESTINO=destino_etl" -l Basic
+
+Command to start HopRun will be:
+"C:\Program Files\Microsoft\jdk-17.0.20.101-hotspot\\bin\java" -classpath lib\core\*;lib\beam\*;lib\swt\win64\* -Djava.library.path=lib\core;lib\beam "-Xmx2048m" -DHOP_AUDIT_FOLDER=.\audit -DHOP_PLATFORM_OS=Windows -DHOP_PLATFORM_RUNTIME=Run -DHOP_AUTO_CREATE_CONFIG=Y --add-opens java.xml/jdk.xml.internal=ALL-UNNAMED --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.lang.invoke=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/sun.nio.ch=ALL-UNNAMED --add-opens java.base/sun.nio.cs=ALL-UNNAMED --add-opens java.base/sun.security.action=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED --add-opens java.security.jgss/sun.security.krb5=ALL-UNNAMED --add-exports java.base/sun.nio.ch=ALL-UNNAMED org.apache.hop.run.HopRun -j tfm_etl_elt -r local -f "C:\Users\ASUS\Downloads\tfm_codigo\hop_tfm\workflows\workflowscompleto.hwf" -p "ESQUEMA_ORIGEN=crudo_e4,ESQUEMA_DESTINO=destino_etl" -l Basic
+
+===[Starting HopRun]=========================================================
+2026/12/04 23:52:12 - HopRun - Enabling project 'tfm_etl_elt'
+2026/12/04 23:52:12 - HopRun - Starting workflow: C:\Users\ASUS\Downloads\tfm_codigo\hop_tfm\workflows\workflowscompleto.hwf
+2026/12/04 23:52:13 - workflowscompleto - Start of workflow execution
+2026/12/04 23:52:13 - workflowscompleto - Starting action [pip_pedidos]
+2026/12/04 23:52:13 - pip_pedidos - Using run configuration [local]
+2026/12/04 23:52:14 - pip_pedidos - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/04 23:52:14 - pip_pedidos - Execution started for pipeline [pip_pedidos]
+2026/12/04 23:52:14 - Escribir stg_pedidos.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:52:15 - Calcular plazos.0 - Optimization level set to 9.
+2026/12/04 23:52:31 - Leer pedidos.0 - Finished reading query, closing connection.
+2026/12/04 23:52:31 - Leer pedidos.0 - Finished processing (I=198882, O=0, R=0, W=198882, U=0, E=0)
+2026/12/04 23:52:32 - Normalizar estado.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:52:33 - Calcular plazos.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:52:34 - Escribir stg_pedidos.0 - Finished processing (I=0, O=198882, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:52:34 - pip_pedidos - Pipeline duration : 20.171 seconds [ 20.170" ]
+2026/12/04 23:52:34 - pip_pedidos - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/04 23:52:34 - workflowscompleto - Starting action [pip_items_pedido]
+2026/12/04 23:52:34 - pip_items_pedido - Using run configuration [local]
+2026/12/04 23:52:34 - pip_items_pedido - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/04 23:52:34 - pip_items_pedido - Execution started for pipeline [pip_items_pedido]
+2026/12/04 23:52:34 - Escribir stg_items_pedido.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:52:34 - Escribir agg_items_pedido.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:52:45 - Leer items_pedido.0 - Finished reading query, closing connection.
+2026/12/04 23:52:45 - Leer items_pedido.0 - Finished processing (I=225300, O=0, R=0, W=225300, U=0, E=0)
+2026/12/04 23:52:46 - Calcular valor_total_item.0 - Finished processing (I=0, O=0, R=225300, W=450600, U=0, E=0)
+2026/12/04 23:52:47 - Escribir stg_items_pedido.0 - Finished processing (I=0, O=225300, R=225300, W=225300, U=0, E=0)
+2026/12/04 23:52:55 - Ordenar por id_pedido.0 - Finished processing (I=0, O=0, R=225300, W=225300, U=0, E=0)
+2026/12/04 23:52:55 - Agrupar por pedido.0 - Finished processing (I=0, O=0, R=225300, W=197332, U=0, E=0)
+2026/12/04 23:52:56 - Escribir agg_items_pedido.0 - Finished processing (I=0, O=197332, R=197332, W=197332, U=0, E=0)
+2026/12/04 23:52:56 - pip_items_pedido - Pipeline duration : 21.944 seconds [ 21.943" ]
+2026/12/04 23:52:56 - pip_items_pedido - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/04 23:52:56 - workflowscompleto - Starting action [pip_clientes]
+2026/12/04 23:52:56 - pip_clientes - Using run configuration [local]
+2026/12/04 23:52:56 - pip_clientes - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/04 23:52:56 - pip_clientes - Execution started for pipeline [pip_clientes]
+2026/12/04 23:52:57 - Escribir dim_clientes.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:52:57 - Escribir stg_clientes.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:52:58 - Leer pedidos.0 - Finished reading query, closing connection.
+2026/12/04 23:52:58 - Leer pedidos.0 - Finished processing (I=198882, O=0, R=0, W=198882, U=0, E=0)
+2026/12/04 23:53:02 - Leer clientes.0 - Finished reading query, closing connection.
+2026/12/04 23:53:02 - Leer clientes.0 - Finished processing (I=198882, O=0, R=0, W=198882, U=0, E=0)
+2026/12/04 23:53:02 - Renombrar codigo_postal.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:03 - Normalizar ciudad y estado.0 - Finished processing (I=0, O=0, R=198882, W=397764, U=0, E=0)
+2026/12/04 23:53:03 - Escribir stg_clientes.0 - Finished processing (I=0, O=198882, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:04 - Ordenar pedidos por id_cliente.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:04 - Ordenar clientes por id_cliente.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:04 - Unir clientes con pedidos.0 - Finished processing (I=0, O=0, R=397764, W=198882, U=0, E=0)
+2026/12/04 23:53:07 - Ordenar por cliente unico.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:07 - Agrupar por cliente unico.0 - Finished processing (I=0, O=0, R=198882, W=96096, U=0, E=0)
+2026/12/04 23:53:08 - Escribir dim_clientes.0 - Finished processing (I=0, O=96096, R=96096, W=96096, U=0, E=0)
+2026/12/04 23:53:08 - pip_clientes - Pipeline duration : 11.574 seconds [ 11.573" ]
+2026/12/04 23:53:08 - pip_clientes - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/04 23:53:08 - workflowscompleto - Starting action [pip_pagos_pedido]
+2026/12/04 23:53:08 - pip_pagos_pedido - Using run configuration [local]
+2026/12/04 23:53:08 - pip_pagos_pedido - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/04 23:53:08 - pip_pagos_pedido - Execution started for pipeline [pip_pagos_pedido]
+2026/12/04 23:53:08 - Escribir agg_pagos_pedido.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:53:08 - Escribir stg_pagos_pedido.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:53:14 - Leer pagos_pedido.0 - Finished reading query, closing connection.
+2026/12/04 23:53:14 - Leer pagos_pedido.0 - Finished processing (I=207772, O=0, R=0, W=207772, U=0, E=0)
+2026/12/04 23:53:14 - Normalizar tipo_pago.0 - Finished processing (I=0, O=0, R=207772, W=415544, U=0, E=0)
+2026/12/04 23:53:15 - Escribir stg_pagos_pedido.0 - Finished processing (I=0, O=207772, R=207772, W=207772, U=0, E=0)
+2026/12/04 23:53:21 - Ordenar por pedido y valor.0 - Finished processing (I=0, O=0, R=207772, W=207772, U=0, E=0)
+2026/12/04 23:53:21 - Agrupar por pedido.0 - Finished processing (I=0, O=0, R=207772, W=198880, U=0, E=0)
+2026/12/04 23:53:21 - Escribir agg_pagos_pedido.0 - Finished processing (I=0, O=198880, R=198880, W=198880, U=0, E=0)
+2026/12/04 23:53:21 - pip_pagos_pedido - Pipeline duration : 13.479 seconds [ 13.478" ]
+2026/12/04 23:53:22 - pip_pagos_pedido - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/04 23:53:22 - workflowscompleto - Starting action [pip_fct_pedidos]
+2026/12/04 23:53:22 - pip_fct_pedidos - Using run configuration [local]
+2026/12/04 23:53:22 - pip_fct_pedidos - Executing this pipeline using the Local Pipeline Engine with run configuration 'local'
+2026/12/04 23:53:22 - pip_fct_pedidos - Execution started for pipeline [pip_fct_pedidos]
+2026/12/04 23:53:22 - Escribir fct_pedidos.0 - Connected to database [pg_tfm] (commit=10000)
+2026/12/04 23:53:24 - Leer stg_clientes.0 - Finished reading query, closing connection.
+2026/12/04 23:53:24 - Leer agg_pagos_pedido.0 - Finished reading query, closing connection.
+2026/12/04 23:53:24 - Leer stg_clientes.0 - Finished processing (I=198882, O=0, R=0, W=198882, U=0, E=0)
+2026/12/04 23:53:24 - Leer agg_pagos_pedido.0 - Finished processing (I=198880, O=0, R=0, W=198880, U=0, E=0)
+2026/12/04 23:53:25 - Leer agg_items_pedido.0 - Finished reading query, closing connection.
+2026/12/04 23:53:25 - Leer agg_items_pedido.0 - Finished processing (I=197332, O=0, R=0, W=197332, U=0, E=0)
+2026/12/04 23:53:25 - Leer stg_pedidos.0 - Finished reading query, closing connection.
+2026/12/04 23:53:25 - Leer stg_pedidos.0 - Finished processing (I=198882, O=0, R=0, W=198882, U=0, E=0)
+2026/12/04 23:53:26 - Ordenar pedidos.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:26 - Ordenar items.0 - Finished processing (I=0, O=0, R=197332, W=197332, U=0, E=0)
+2026/12/04 23:53:26 - Ordenar pagos.0 - Finished processing (I=0, O=0, R=198880, W=198880, U=0, E=0)
+2026/12/04 23:53:27 - Unir con items.0 - Finished processing (I=0, O=0, R=396214, W=198882, U=0, E=0)
+2026/12/04 23:53:27 - Unir con pagos.0 - Finished processing (I=0, O=0, R=397762, W=198882, U=0, E=0)
+2026/12/04 23:53:37 - Ordenar resultado por id_cliente.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:37 - Ordenar clientes.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:38 - Unir con clientes.0 - Finished processing (I=0, O=0, R=397764, W=198882, U=0, E=0)
+2026/12/04 23:53:39 - Num_items nulo a cero.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:39 - Seleccionar columnas.0 - Finished processing (I=0, O=0, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:40 - Escribir fct_pedidos.0 - Finished processing (I=0, O=198882, R=198882, W=198882, U=0, E=0)
+2026/12/04 23:53:40 - pip_fct_pedidos - Pipeline duration : 18.747 seconds [ 18.746" ]
+2026/12/04 23:53:41 - pip_fct_pedidos - Execution finished on a local pipeline engine with run configuration 'local'
+2026/12/04 23:53:41 - workflowscompleto - Starting action [Success]
+2026/12/04 23:53:41 - workflowscompleto - Finished action [Success] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Finished action [pip_fct_pedidos] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Finished action [pip_pagos_pedido] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Finished action [pip_clientes] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Finished action [pip_items_pedido] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Finished action [pip_pedidos] (result=[true])
+2026/12/04 23:53:41 - workflowscompleto - Workflow execution finished
+2026/12/04 23:53:41 - workflowscompleto - Workflow duration : 88.457 seconds [  1' 28.456" ]
+HopRun exit.

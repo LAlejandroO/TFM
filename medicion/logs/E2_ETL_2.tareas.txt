@@ -1,0 +1,6 @@
+﻿2026/12/04 23:25:06 - pip_pedidos - Pipeline duration : 9.996 seconds [  9.996" ]
+2026/12/04 23:25:14 - pip_items_pedido - Pipeline duration : 8.172 seconds [  8.172" ]
+2026/12/04 23:25:19 - pip_clientes - Pipeline duration : 4.564 seconds [  4.564" ]
+2026/12/04 23:25:23 - pip_pagos_pedido - Pipeline duration : 3.72 seconds [  3.720" ]
+2026/12/04 23:25:30 - pip_fct_pedidos - Pipeline duration : 6.432 seconds [  6.432" ]
+2026/12/04 23:25:30 - workflowscompleto - Workflow duration : 35.311 seconds [ 35.310" ]

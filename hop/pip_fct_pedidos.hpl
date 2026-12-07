@@ -1,0 +1,712 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>pip_fct_pedidos</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>T5 · integración: una fila por pedido con ítems, pagos y clientes</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <parameters>
+      <parameter>
+        <name>ESQUEMA_ORIGEN</name>
+        <default_value>crudo</default_value>
+        <description />
+      </parameter>
+      <parameter>
+        <name>ESQUEMA_DESTINO</name>
+        <default_value>destino_etl</default_value>
+        <description />
+      </parameter>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/10/31 00:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/10/31 00:00:00.000</modified_date>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Leer stg_pedidos</from>
+      <to>Ordenar pedidos</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Leer agg_items_pedido</from>
+      <to>Ordenar items</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Leer agg_pagos_pedido</from>
+      <to>Ordenar pagos</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Leer stg_clientes</from>
+      <to>Ordenar clientes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar pedidos</from>
+      <to>Unir con items</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar items</from>
+      <to>Unir con items</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unir con items</from>
+      <to>Unir con pagos</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar pagos</from>
+      <to>Unir con pagos</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unir con pagos</from>
+      <to>Ordenar resultado por id_cliente</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar resultado por id_cliente</from>
+      <to>Unir con clientes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar clientes</from>
+      <to>Unir con clientes</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Unir con clientes</from>
+      <to>Num_items nulo a cero</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Num_items nulo a cero</from>
+      <to>Seleccionar columnas</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Seleccionar columnas</from>
+      <to>Escribir fct_pedidos</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Leer stg_pedidos</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT id_pedido, id_cliente, estado_pedido, fecha_compra, dias_hasta_entrega, dias_retraso, entregado_con_retraso FROM ${ESQUEMA_DESTINO}.stg_pedidos</sql>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Leer agg_items_pedido</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT * FROM ${ESQUEMA_DESTINO}.agg_items_pedido</sql>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Leer agg_pagos_pedido</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT * FROM ${ESQUEMA_DESTINO}.agg_pagos_pedido</sql>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Leer stg_clientes</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT id_cliente, id_cliente_unico, ciudad, estado FROM ${ESQUEMA_DESTINO}.stg_clientes</sql>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>368</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar pedidos</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_pedido</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar items</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_pedido</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar pagos</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_pedido</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar clientes</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_cliente</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>368</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Unir con items</name>
+    <type>MergeJoin</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <join_type>LEFT OUTER</join_type>
+    <transform1>Ordenar pedidos</transform1>
+    <transform2>Ordenar items</transform2>
+    <keys_1>
+      <key>id_pedido</key>
+    </keys_1>
+    <keys_2>
+      <key>id_pedido</key>
+    </keys_2>
+    <attributes />
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Unir con pagos</name>
+    <type>MergeJoin</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <join_type>LEFT OUTER</join_type>
+    <transform1>Unir con items</transform1>
+    <transform2>Ordenar pagos</transform2>
+    <keys_1>
+      <key>id_pedido</key>
+    </keys_1>
+    <keys_2>
+      <key>id_pedido</key>
+    </keys_2>
+    <attributes />
+    <GUI>
+      <xloc>656</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar resultado por id_cliente</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_cliente</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>848</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Unir con clientes</name>
+    <type>MergeJoin</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <join_type>LEFT OUTER</join_type>
+    <transform1>Ordenar resultado por id_cliente</transform1>
+    <transform2>Ordenar clientes</transform2>
+    <keys_1>
+      <key>id_cliente</key>
+    </keys_1>
+    <keys_2>
+      <key>id_cliente</key>
+    </keys_2>
+    <attributes />
+    <GUI>
+      <xloc>1040</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Num_items nulo a cero</name>
+    <type>IfNull</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <replaceAllByValue />
+    <replaceAllMask />
+    <selectFields>N</selectFields>
+    <selectValuesType>N</selectValuesType>
+    <setEmptyStringAll>N</setEmptyStringAll>
+    <valuetypes />
+    <fields>
+      <field>
+        <name>num_items</name>
+        <value>0</value>
+        <mask />
+        <set_empty_string>N</set_empty_string>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>1232</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Seleccionar columnas</name>
+    <type>SelectValues</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <name>id_pedido</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>id_cliente</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>id_cliente_unico</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>ciudad</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>estado</name>
+        <rename>estado_cliente</rename>
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>estado_pedido</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>fecha_compra</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>dias_hasta_entrega</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>dias_retraso</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>entregado_con_retraso</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>num_items</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>valor_productos</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>valor_flete_total</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>valor_total_items</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>valor_pagado</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>num_pagos</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>max_cuotas</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <field>
+        <name>tipo_pago_principal</name>
+        <rename />
+        <length>-2</length>
+        <precision>-2</precision>
+      </field>
+      <select_unspecified>N</select_unspecified>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>1424</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Escribir fct_pedidos</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <schema>${ESQUEMA_DESTINO}</schema>
+    <table>fct_pedidos</table>
+    <commit>10000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_pedido</column_name>
+        <stream_name>id_pedido</stream_name>
+      </field>
+      <field>
+        <column_name>id_cliente</column_name>
+        <stream_name>id_cliente</stream_name>
+      </field>
+      <field>
+        <column_name>id_cliente_unico</column_name>
+        <stream_name>id_cliente_unico</stream_name>
+      </field>
+      <field>
+        <column_name>ciudad</column_name>
+        <stream_name>ciudad</stream_name>
+      </field>
+      <field>
+        <column_name>estado_cliente</column_name>
+        <stream_name>estado_cliente</stream_name>
+      </field>
+      <field>
+        <column_name>estado_pedido</column_name>
+        <stream_name>estado_pedido</stream_name>
+      </field>
+      <field>
+        <column_name>fecha_compra</column_name>
+        <stream_name>fecha_compra</stream_name>
+      </field>
+      <field>
+        <column_name>dias_hasta_entrega</column_name>
+        <stream_name>dias_hasta_entrega</stream_name>
+      </field>
+      <field>
+        <column_name>dias_retraso</column_name>
+        <stream_name>dias_retraso</stream_name>
+      </field>
+      <field>
+        <column_name>entregado_con_retraso</column_name>
+        <stream_name>entregado_con_retraso</stream_name>
+      </field>
+      <field>
+        <column_name>num_items</column_name>
+        <stream_name>num_items</stream_name>
+      </field>
+      <field>
+        <column_name>valor_productos</column_name>
+        <stream_name>valor_productos</stream_name>
+      </field>
+      <field>
+        <column_name>valor_flete_total</column_name>
+        <stream_name>valor_flete_total</stream_name>
+      </field>
+      <field>
+        <column_name>valor_total_items</column_name>
+        <stream_name>valor_total_items</stream_name>
+      </field>
+      <field>
+        <column_name>valor_pagado</column_name>
+        <stream_name>valor_pagado</stream_name>
+      </field>
+      <field>
+        <column_name>num_pagos</column_name>
+        <stream_name>num_pagos</stream_name>
+      </field>
+      <field>
+        <column_name>max_cuotas</column_name>
+        <stream_name>max_cuotas</stream_name>
+      </field>
+      <field>
+        <column_name>tipo_pago_principal</column_name>
+        <stream_name>tipo_pago_principal</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>1616</xloc>
+      <yloc>272</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling />
+  <attributes />
+</pipeline>

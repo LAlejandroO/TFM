@@ -1,0 +1,53 @@
+#Pruebas de datos (dbt test)
+version: 2
+
+models:
+  - name: stg_pedidos
+    columns:
+      - name: id_pedido
+        data_tests: [unique, not_null]
+      - name: estado_pedido
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['delivered','shipped','canceled','unavailable','invoiced','processing','created','approved']
+
+  - name: stg_items_pedido
+    columns:
+      - name: id_pedido
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pedidos')
+                field: id_pedido
+
+  - name: stg_clientes
+    columns:
+      - name: id_cliente
+        data_tests: [unique, not_null]
+
+  - name: dim_clientes
+    columns:
+      - name: id_cliente_unico
+        data_tests: [unique, not_null]
+
+  - name: stg_pagos_pedido
+    columns:
+      - name: id_pedido
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_pedidos')
+                field: id_pedido
+      - name: tipo_pago
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['credit_card','boleto','voucher','debit_card','not_defined']
+
+  - name: fct_pedidos
+    columns:
+      - name: id_pedido
+        data_tests: [unique, not_null]

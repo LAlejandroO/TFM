@@ -1,0 +1,29 @@
+21:36:31  Running with dbt=1.12.6
+21:36:32  Registered adapter: postgres=1.11.0
+21:36:33  Unable to do partial parsing because config vars, config profile, or config target have changed
+21:36:38  Found 8 models, 14 data tests, 4 sources, 477 macros
+21:36:38  
+21:36:38  Concurrency: 1 threads (target='dev')
+21:36:38  
+21:36:40  1 of 8 START sql table model elt.stg_clientes .................................. [RUN]
+21:36:42  1 of 8 OK created sql table model elt.stg_clientes ............................. [SELECT 198882 in 1.67s]
+21:36:42  2 of 8 START sql table model elt.stg_items_pedido .............................. [RUN]
+21:36:43  2 of 8 OK created sql table model elt.stg_items_pedido ......................... [SELECT 225300 in 1.31s]
+21:36:43  3 of 8 START sql table model elt.stg_pagos_pedido .............................. [RUN]
+21:36:44  3 of 8 OK created sql table model elt.stg_pagos_pedido ......................... [SELECT 207772 in 1.31s]
+21:36:44  4 of 8 START sql table model elt.stg_pedidos ................................... [RUN]
+21:36:46  4 of 8 OK created sql table model elt.stg_pedidos .............................. [SELECT 198882 in 1.84s]
+21:36:46  5 of 8 START sql table model elt.agg_items_pedido .............................. [RUN]
+21:36:50  5 of 8 OK created sql table model elt.agg_items_pedido ......................... [SELECT 197332 in 3.95s]
+21:36:50  6 of 8 START sql table model elt.agg_pagos_pedido .............................. [RUN]
+21:36:54  6 of 8 OK created sql table model elt.agg_pagos_pedido ......................... [SELECT 198880 in 4.11s]
+21:36:54  7 of 8 START sql table model elt.dim_clientes .................................. [RUN]
+21:37:00  7 of 8 OK created sql table model elt.dim_clientes ............................. [SELECT 96096 in 5.16s]
+21:37:00  8 of 8 START sql table model elt.fct_pedidos ................................... [RUN]
+21:37:12  8 of 8 OK created sql table model elt.fct_pedidos .............................. [SELECT 198882 in 12.41s]
+21:37:12  
+21:37:12  Finished running 8 table models in 0 hours 0 minutes and 34.26 seconds (34.26s).
+21:37:12  
+21:37:12  Completed successfully
+21:37:12  
+21:37:12  Done. PASS=8 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=8

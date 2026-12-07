@@ -1,0 +1,333 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pipeline>
+  <info>
+    <name>pip_pagos_pedido</name>
+    <name_sync_with_filename>Y</name_sync_with_filename>
+    <description>T4 · pagos_pedido: normaliza el tipo de pago y agrega por pedido</description>
+    <extended_description />
+    <pipeline_version />
+    <pipeline_type>Normal</pipeline_type>
+    <parameters>
+      <parameter>
+        <name>ESQUEMA_ORIGEN</name>
+        <default_value>crudo</default_value>
+        <description />
+      </parameter>
+      <parameter>
+        <name>ESQUEMA_DESTINO</name>
+        <default_value>destino_etl</default_value>
+        <description />
+      </parameter>
+    </parameters>
+    <capture_transform_performance>N</capture_transform_performance>
+    <transform_performance_capturing_delay>1000</transform_performance_capturing_delay>
+    <transform_performance_capturing_size_limit>100</transform_performance_capturing_size_limit>
+    <created_user>-</created_user>
+    <created_date>2026/10/31 00:00:00.000</created_date>
+    <modified_user>-</modified_user>
+    <modified_date>2026/10/31 00:00:00.000</modified_date>
+  </info>
+  <notepads />
+  <order>
+    <hop>
+      <from>Leer pagos_pedido</from>
+      <to>Normalizar tipo_pago</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Normalizar tipo_pago</from>
+      <to>Escribir stg_pagos_pedido</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Normalizar tipo_pago</from>
+      <to>Ordenar por pedido y valor</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Ordenar por pedido y valor</from>
+      <to>Agrupar por pedido</to>
+      <enabled>Y</enabled>
+    </hop>
+    <hop>
+      <from>Agrupar por pedido</from>
+      <to>Escribir agg_pagos_pedido</to>
+      <enabled>Y</enabled>
+    </hop>
+  </order>
+  <transform>
+    <name>Leer pagos_pedido</name>
+    <type>TableInput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <execute_each_row>N</execute_each_row>
+    <limit>0</limit>
+    <sql>SELECT * FROM ${ESQUEMA_ORIGEN}.pagos_pedido</sql>
+    <variables_active>Y</variables_active>
+    <lazy_conversion_active>N</lazy_conversion_active>
+    <attributes />
+    <GUI>
+      <xloc>80</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Normalizar tipo_pago</name>
+    <type>StringOperations</type>
+    <description />
+    <distribute>N</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <fields>
+      <field>
+        <in_stream_name>tipo_pago</in_stream_name>
+        <out_stream_name />
+        <trim_type>both</trim_type>
+        <lower_upper>lower</lower_upper>
+        <padding_type>none</padding_type>
+        <pad_char />
+        <pad_len />
+        <init_cap>no</init_cap>
+        <mask_xml>none</mask_xml>
+        <digits>none</digits>
+        <remove_special_characters>none</remove_special_characters>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>272</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Escribir stg_pagos_pedido</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <schema>${ESQUEMA_DESTINO}</schema>
+    <table>stg_pagos_pedido</table>
+    <commit>10000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_pedido</column_name>
+        <stream_name>id_pedido</stream_name>
+      </field>
+      <field>
+        <column_name>secuencia_pago</column_name>
+        <stream_name>secuencia_pago</stream_name>
+      </field>
+      <field>
+        <column_name>tipo_pago</column_name>
+        <stream_name>tipo_pago</stream_name>
+      </field>
+      <field>
+        <column_name>cuotas</column_name>
+        <stream_name>cuotas</stream_name>
+      </field>
+      <field>
+        <column_name>valor_pago</column_name>
+        <stream_name>valor_pago</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>80</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Ordenar por pedido y valor</name>
+    <type>SortRows</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>out</prefix>
+    <sort_size>1000000</sort_size>
+    <free_memory />
+    <compress>N</compress>
+    <compress_variable />
+    <unique_rows>N</unique_rows>
+    <fields>
+      <field>
+        <name>id_pedido</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>valor_pago</name>
+        <ascending>N</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+      <field>
+        <name>secuencia_pago</name>
+        <ascending>Y</ascending>
+        <case_sensitive>N</case_sensitive>
+        <collator_enabled>N</collator_enabled>
+        <collator_strength>0</collator_strength>
+        <presorted>N</presorted>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>464</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Agrupar por pedido</name>
+    <type>GroupBy</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <all_rows>N</all_rows>
+    <ignore_aggregate>N</ignore_aggregate>
+    <field_ignore />
+    <directory>${java.io.tmpdir}</directory>
+    <prefix>grp</prefix>
+    <add_linenr>N</add_linenr>
+    <linenr_fieldname />
+    <give_back_row>N</give_back_row>
+    <group>
+      <field>
+        <name>id_pedido</name>
+      </field>
+    </group>
+    <fields>
+      <field>
+        <aggregate>valor_pagado</aggregate>
+        <subject>valor_pago</subject>
+        <type>SUM</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>num_pagos</aggregate>
+        <subject>secuencia_pago</subject>
+        <type>COUNT_ALL</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>max_cuotas</aggregate>
+        <subject>cuotas</subject>
+        <type>MAX</type>
+        <valuefield />
+      </field>
+      <field>
+        <aggregate>tipo_pago_principal</aggregate>
+        <subject>tipo_pago</subject>
+        <type>FIRST</type>
+        <valuefield />
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>656</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform>
+    <name>Escribir agg_pagos_pedido</name>
+    <type>TableOutput</type>
+    <description />
+    <distribute>Y</distribute>
+    <custom_distribution />
+    <copies>1</copies>
+    <partitioning>
+      <method>none</method>
+      <schema_name />
+    </partitioning>
+    <connection>pg_tfm</connection>
+    <schema>${ESQUEMA_DESTINO}</schema>
+    <table>agg_pagos_pedido</table>
+    <commit>10000</commit>
+    <truncate>Y</truncate>
+    <ignore_errors>N</ignore_errors>
+    <use_batch>Y</use_batch>
+    <specify_fields>Y</specify_fields>
+    <partitioning_enabled>N</partitioning_enabled>
+    <partitioning_field />
+    <partitioning_daily>N</partitioning_daily>
+    <partitioning_monthly>Y</partitioning_monthly>
+    <tablename_in_field>N</tablename_in_field>
+    <tablename_field />
+    <tablename_in_table>Y</tablename_in_table>
+    <return_keys>N</return_keys>
+    <return_field />
+    <fields>
+      <field>
+        <column_name>id_pedido</column_name>
+        <stream_name>id_pedido</stream_name>
+      </field>
+      <field>
+        <column_name>valor_pagado</column_name>
+        <stream_name>valor_pagado</stream_name>
+      </field>
+      <field>
+        <column_name>num_pagos</column_name>
+        <stream_name>num_pagos</stream_name>
+      </field>
+      <field>
+        <column_name>max_cuotas</column_name>
+        <stream_name>max_cuotas</stream_name>
+      </field>
+      <field>
+        <column_name>tipo_pago_principal</column_name>
+        <stream_name>tipo_pago_principal</stream_name>
+      </field>
+    </fields>
+    <attributes />
+    <GUI>
+      <xloc>848</xloc>
+      <yloc>176</yloc>
+    </GUI>
+  </transform>
+  <transform_error_handling />
+  <attributes />
+</pipeline>

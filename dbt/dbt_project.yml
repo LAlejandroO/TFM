@@ -1,0 +1,18 @@
+# ELT
+name: 'tfm_elt'
+version: '1.0.0'
+profile: 'tfm_elt'
+
+model-paths: ["models"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+vars:
+  esquema_crudo: crudo          
+
+models:
+  tfm_elt:
+    +materialized: table       
+    staging:
+      +materialized: table
+    marts:
+      +materialized: table

@@ -1,0 +1,11 @@
+# Tablas de origen 
+version: 2
+
+sources:
+  - name: crudo
+    schema: "{{ var('esquema_crudo', 'crudo') }}"
+    tables:
+      - name: pedidos
+      - name: items_pedido
+      - name: clientes
+      - name: pagos_pedido
